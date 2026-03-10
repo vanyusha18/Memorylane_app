@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemoryLane – Where Did I Last Do That?</title>
+    <meta name="description" content="MemoryLane helps you remember meaningful experiences tied to places in your life.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="ph ph-map-pin-line"></i>
+                <span>MemoryLane</span>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <i class="ph ph-list"></i>
+            </button>
+            <ul class="nav-links">
+                <li><a href="#" data-target="home" class="active">Home</a></li>
+                <li><a href="#" data-target="memories">Memories</a></li>
+                <li><a href="#" data-target="timeline">Timeline</a></li>
+                <li><a href="#" data-target="map">Map</a></li>
+                <li><a href="#" data-target="add" class="btn-primary-outline">Add Moment</a></li>
+            </ul>
+        </div>
+    </nav>
+    <main class="app-main">
+        <section id="home" class="view-section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <span class="badge">Your Digital Journal</span>
+                    <h1 class="hero-title">Capture the moments <br><span class="highlight">that mattered.</span></h1>
+                    <p class="hero-subtitle">MemoryLane helps you remember meaningful experiences tied to places in your life. Stop forgetting where that great idea happened.</p>
+                    <div class="hero-actions">
+                        <button class="btn-primary btn-large nav-trigger" data-target="add">
+                            Start Mapping Memories
+                            <i class="ph ph-arrow-right"></i>
+                        </button>
+                        <button class="btn-secondary btn-large nav-trigger" data-target="memories">
+                            View My Memories
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="glass-card float-1">
+                        <div class="mini-memory">
+                            <div class="mini-icon"><i class="ph-fill ph-coffee"></i></div>
+                            <div class="mini-text">
+                                <strong>Library Café</strong>
+                                <span>Solved that Java bug</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-card float-2">
+                        <div class="mini-memory">
+                            <div class="mini-icon style-2"><i class="ph-fill ph-lightbulb"></i></div>
+                            <div class="mini-text">
+                                <strong>City Park</strong>
+                                <span>Great brainstorming</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="blob blob-1"></div>
+                    <div class="blob blob-2"></div>
+                </div>
+            </div>
+        </section>
+        <section id="memories" class="view-section">
+            <div class="section-header">
+                <h2 class="section-title">Your Memories</h2>
+                <p class="section-description">Browse through the experiences you've mapped over time.</p>
+            </div>
+            <div class="filter-container">
+                <button class="tag-filter active" data-filter="all">All</button>
+                <button class="tag-filter" data-filter="study">Study</button>
+                <button class="tag-filter" data-filter="coding">Coding</button>
+                <button class="tag-filter" data-filter="coffee">Coffee</button>
+                <button class="tag-filter" data-filter="ideas">Ideas</button>
+            </div>
+            <div class="memories-grid" id="memoriesContainer">
+                <div class="empty-state" id="memoriesEmptyState">
+                    <i class="ph ph-folder-open"></i>
+                    <h3>No memories yet</h3>
+                    <p>Start mapping your meaningful experiences!</p>
+                    <button class="btn-primary mt-4 nav-trigger" data-target="add">Add First Moment</button>
+                </div>
+            </div>
+        </section>
+        <section id="add" class="view-section">
+            <div class="form-wrapper">
+                <div class="form-header">
+                    <h2>Record a Moment</h2>
+                    <p>Tie a meaningful experience to a specific place.</p>
+                </div>
+                <form id="addMemoryForm" class="memory-form">
+                    <div class="form-group row">
+                        <div class="input-field col">
+                            <label for="locationName">Location Name</label>
+                            <div class="input-wrapper">
+                                <i class="ph ph-map-pin"></i>
+                                <input type="text" id="locationName" placeholder="e.g. Library Café" required>
+                            </div>
+                        </div>
+                        <div class="input-field col">
+                            <label for="memoryDate">Date</label>
+                            <div class="input-wrapper">
+                                <i class="ph ph-calendar-blank"></i>
+                                <input type="date" id="memoryDate" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="momentTitle">Moment Title</label>
+                        <div class="input-wrapper">
+                            <i class="ph ph-text-t"></i>
+                            <input type="text" id="momentTitle" placeholder="e.g. Solved my Java debugging problem" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Select Tags (Choose up to 3)</label>
+                        <div class="tag-selector" id="tagSelector">
+                            <div class="tag-option" data-value="study">Study</div>
+                            <div class="tag-option" data-value="coding">Coding</div>
+                            <div class="tag-option" data-value="coffee">Coffee</div>
+                            <div class="tag-option" data-value="ideas">Ideas</div>
+                            <div class="tag-option" data-value="social">Social</div>
+                            <div class="tag-option" data-value="focus">Focus</div>
+                        </div>
+                        <input type="hidden" id="selectedTags" value="">
+                    </div>
+                    <div class="form-group">
+                        <label for="momentDescription">Description</label>
+                        <textarea id="momentDescription" rows="4" placeholder="What happened here? e.g. Quiet corner near the window, finally understood recursion..." required></textarea>
+                    </div>
+                    <input type="hidden" id="mapX">
+                    <input type="hidden" id="mapY">
+                    <button type="submit" class="btn-primary block-btn submit-btn">
+                        <i class="ph ph-plus-circle"></i> Save Memory
+                    </button>
+                </form>
+            </div>
+        </section>
+        <section id="timeline" class="view-section">
+            <div class="section-header text-center">
+                <h2 class="section-title">Memory Timeline</h2>
+                <p class="section-description">A chronological journey of your mapped experiences.</p>
+            </div>
+            <div class="timeline-container" id="timelineContainer">
+                <div class="timeline-line"></div>
+                <div class="empty-state" id="timelineEmptyState">
+                    <i class="ph ph-clock-counter-clockwise"></i>
+                    <h3>Timeline is quiet</h3>
+                    <p>Add moments to see your journey unfold.</p>
+                </div>
+            </div>
+        </section>
+        <section id="map" class="view-section full-height">
+            <div class="map-overlay-header">
+                <h2>Memory Map</h2>
+                <p>Discover the places where memories were made.</p>
+            </div>
+            <div class="map-container" id="mapContainer">
+                <div class="map-grid"></div>
+                <div id="mapMarkersArea"></div>
+                <div class="map-empty-overlay" id="mapEmptyState">
+                    <div class="glass-panel">
+                        <i class="ph ph-map-trifold"></i>
+                        <h3>Your map is blank</h3>
+                        <p>Pin memories to see them appear here.</p>
+                        <button class="btn-primary nav-trigger" data-target="add">Pin First Memory</button>
+                    </div>
+                </div>
+            </div>
+            <div class="map-tooltip" id="mapTooltip">
+                <button class="close-tooltip" id="closeTooltip"><i class="ph ph-x"></i></button>
+                <div class="tooltip-content" id="tooltipContent">
+                </div>
+            </div>
+        </section>
+    </main>
+    <div class="toast-container" id="toastContainer"></div>
+    <template id="memoryCardTemplate">
+        <div class="memory-card">
+            <div class="card-header">
+                <div class="card-date"></div>
+                <div class="card-location"><i class="ph-fill ph-map-pin"></i> <span></span></div>
+            </div>
+            <div class="card-body">
+                <h3 class="card-title"></h3>
+                <p class="card-desc"></p>
+            </div>
+            <div class="card-footer">
+                <div class="card-tags"></div>
+            </div>
+        </div>
+    </template>
+    <template id="timelineItemTemplate">
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date"></div>
+            <div class="timeline-content">
+                <h4 class="time-title"></h4>
+                <div class="time-location"><i class="ph ph-map-pin"></i> <span></span></div>
+                <p class="time-desc"></p>
+                <div class="time-tags"></div>
+            </div>
+        </div>
+    </template>
+    <script src="script.js"></script>
+</body>
+</html>
